@@ -1,0 +1,17 @@
+{
+  "name": "claude-skill-helper-tools",
+  "owner": {
+    "name": "Claude Skill Helper"
+  },
+  "plugins": [
+    {
+      "name": "marketplace-generator",
+      "source": "./plugins/marketplace-generator",
+      "description": "Generate a marketplace.json file for publishing skills and plugins to the Claude Code marketplace",
+      "version": "1.0.1",
+      "author": {
+        "name": "Claude Skill Helper"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "marketplace-generator",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Generate a marketplace.json for my skill at skills/my-plugin/skills/pdf/SKILL.md. I want to publish it under my personal marketplace called 'johnny-plugins'.",
+      "expected_output": "A valid marketplace.json file at .claude-plugin/marketplace.json with proper structure",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "I have a skill at ./data-processor/SKILL.md that I want to publish. My organization is 'Acme Corp' and the marketplace should be named 'acme-data-tools'. Also add version 1.0.0 and author email to the plugin metadata.",
+      "expected_output": "A marketplace.json with Acme Corp owner, acme-data-tools as marketplace name, and the plugin with email metadata",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Create a marketplace entry for a plugin with multiple skills. The plugin is at ./my-plugin and it has skills in ./skills/code-reviewer/SKILL.md and ./skills/test-generator/SKILL.md. I want to publish this as 'team-tools' for 'My Engineering Team'.",
+      "expected_output": "A marketplace.json that references a plugin with multiple skills, with proper directory structure",
+      "files": []
+    }
+  ]
+}

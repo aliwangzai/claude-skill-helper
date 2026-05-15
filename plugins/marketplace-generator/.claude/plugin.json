@@ -1,0 +1,5 @@
+{
+    "name": "marketplace-generator",
+    "version": "1.0.0",
+    "description": "Generate a marketplace.json file for publishing skills and plugins to the Claude Code marketplace"
+}
