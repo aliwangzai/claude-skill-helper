@@ -12,10 +12,14 @@ Generate a `marketplace.json` file from a `SKILL.md` file for publishing to the 
 1. **Read the SKILL.md** - Extract name, description, and other metadata from the frontmatter
 2. **Determine the plugin structure** - Check if it's a standalone skill or part of a plugin
 3. **Generate marketplace.json** - Create the proper structure following the [marketplace schema](https://code.claude.com/docs/llms.txt)
+4. **Save to correct location** - 必须保存到市场根目录的 `.claude-plugin/marketplace.json`
 
-## Critical: Source path must point to PLUGIN ROOT
+## ⚠️ Critical: marketplace.json 位置和 source 路径
 
-**The most important thing**: The `source` field in marketplace.json must point to the **plugin root directory** — the directory that contains `.claude-plugin/plugin.json`. It must NOT point to a skill subdirectory inside a plugin.
+**两个关键点：**
+
+1. **marketplace.json 位置**: 必须放在市场根目录的 `.claude-plugin/` 文件夹中，不是插件目录内
+2. **source 路径**: 指向插件根目录（包含 `.claude-plugin/plugin.json`），不是 skill 子目录
 
 ```
 ✅ CORRECT: "source": "./my-plugin"
@@ -77,27 +81,36 @@ Choose a marketplace name (kebab-case, no spaces):
 
 ### Step 4: Create the directory structure
 
-If publishing a single plugin, create this structure:
+**marketplace.json 必须放在市场根目录的 `.claude-plugin/` 文件夹中：**
 
 ```
 your-marketplace/
 └── .claude-plugin/
-    └── marketplace.json
+    └── marketplace.json   ← 放在这里，不是插件目录内
 ```
 
-If your skill is already in a plugin structure:
+如果你的 skill 已经在一个插件中，结构如下：
 
 ```
-your-plugin/
+your-marketplace/
 ├── .claude-plugin/
-│   └── plugin.json
-├── skills/
-│   └── your-skill/
-│       └── SKILL.md
-└── .claude-plugin/marketplace.json  (create this at marketplace root)
+│   └── marketplace.json   ← 市场根目录下的 .claude-plugin/
+└── plugins/
+    └── example-plugin/
+        ├── .claude-plugin/
+        │   └── plugin.json            # Plugin metadata
+        ├── .mcp.json                  # MCP server configuration
+        ├── skills/
+        │   ├── example-skill/
+        │   │   └── SKILL.md           # Model-invoked skill (contextual guidance)
+        │   └── example-command/
+        │       └── SKILL.md           # User-invoked skill (slash command)
+        └── commands/
+            └── example-command.md     # Legacy slash command format (see note below)
+
 ```
 
-The marketplace.json goes at the **marketplace root** (same level as `.claude-plugin/`), not inside the plugin directory.
+**关键点**: marketplace.json 在市场根目录，不是在插件目录内。
 
 ### Step 5: Generate marketplace.json
 
@@ -236,5 +249,7 @@ description: Generate unit tests for your code
   ]
 }
 ```
+
+**保存位置**: 生成的 `marketplace.json` 必须保存到市场根目录的 `.claude-plugin/marketplace.json`，而不是插件目录内。
 
 **Key insight**: The `source` is `./my-plugin` (the plugin root), NOT `./my-skill` or `./my-plugin/skills/my-skill`. Claude Code will find the skill at `./my-plugin/skills/my-skill/SKILL.md` automatically.
